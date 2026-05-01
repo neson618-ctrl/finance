@@ -1,0 +1,34 @@
+import { DashboardLayout } from "@/components/dashboard-layout"
+import { AppHeader } from "@/components/app-header"
+import { CareerGoals } from "@/components/career/career-goals"
+import { SkillsProgress } from "@/components/career/skills-progress"
+import { CareerTimeline } from "@/components/career/career-timeline"
+import { InternshipChecklist } from "@/components/career/internship-checklist"
+import { VisaPlanning } from "@/components/career/visa-planning"
+
+export default function CareerPage() {
+  return (
+    <DashboardLayout>
+      <AppHeader 
+        title="Career Roadmap" 
+        subtitle="Plan your path to banking, investment, or corporate career" 
+      />
+      <div className="p-6 space-y-6">
+        {/* Career Goals */}
+        <CareerGoals />
+
+        {/* Skills and Timeline */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <SkillsProgress />
+          <CareerTimeline />
+        </div>
+
+        {/* Internship and Visa Planning */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <InternshipChecklist />
+          <VisaPlanning />
+        </div>
+      </div>
+    </DashboardLayout>
+  )
+}
